@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulario </title>
+  
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Formulario - Registro Médico</h1>
+    </header>
+
+    <main>
+      <aside class="steps card">
+        <div id="stepList">
+          <div class="step active" data-step="1">1 • Datos Personales</div>
+          <div class="step" data-step="2">2 • Familiares</div>
+          <div class="step" data-step="3">3 • Condiciones de Salud</div>
+          <div class="step" data-step="4">4 • Internamientos</div>
+          <div class="step" data-step="5">5 • Presentación / Guardados</div>
+        </div>
+        <div style="margin-top:12px;" class="small">
+          
+        </div>
+      </aside>
+
+      <section class="form-area">
+        
+        <form id="formPages">
+          <div id="page1" class="card page">
+            <h3>Datos Personales</h3>
+            
+            <label>Nombre completo</label>
+            <input type="text" id="nombre" required />
+
+            <div class="row">
+              <div class="col">
+                <label>Documento / ID</label>
+                <input id="documento" />
+              </div>
+              <div class="col">
+                <label>Fecha de nacimiento</label>
+                <input type="date" id="nacimiento" />
+              </div>
+            </div>
+
+            <label>Teléfono</label>
+            <input id="telefono" />
+
+            <div class="actions">
+              <button type="button" class="btn-ghost" data-to="2">Siguiente →</button>
+            </div>
+          </div>
+
+          
+          <div id="page2" class="card page hidden">
+            <h3>Familiares </h3>
+            <div id="familiaForm" style="border:1px dashed #e6f2fb;padding:10px;border-radius:8px">
+              <div class="row">
+                <div class="col">
+                  <label>Nombre</label>
+                  <input id="fam_nombre" />
+                </div>
+                <div class="col">
+                  <label>Parentesco</label>
+                  <input id="fam_parentesco" />
+                </div>
+                <div class="col">
+                  <label>Edad</label>
+                  <input type="number" id="fam_edad" min="0" />
+                </div>
+              </div>
+              <div style="margin-top:8px" class="flex-between">
+                
+                <div>
+                  <button type="button" class="btn-primary" id="addFamilia">Añadir familiar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="list" id="familiaList"></div>
+
+            <div class="actions">
+              <button type="button" class="btn-ghost" data-to="1">← Anterior</button>
+              <button type="button" class="btn-ghost" data-to="3">Siguiente →</button>
+            </div>
+          </div>
+
+         
+          <div id="page3" class="card page hidden">
+            <h3>Condiciones Pre-Existentes</h3>
+            
+            <div style="border:1px dashed #e6f2fb;padding:10px;border-radius:8px">
+              <div class="row">
+                <div class="col"><label>Enfermedad</label><input id="cond_enfermedad"/></div>
+                <div class="col"><label>Tiempo (en años)</label><input id="cond_tiempo"/></div>
+                <div class="col"><label>Detalle</label><input id="cond_detalle"/></div>
+              </div>
+              <div style="margin-top:8px" class="flex-between">
+                
+                <div><button type="button" class="btn-primary" id="addCond">Añadir condición</button></div>
+              </div>
+            </div>
+
+            <div id="condList" class="list"></div>
+
+            <div class="actions">
+              <button type="button" class="btn-ghost" data-to="2">← Anterior</button>
+              <button type="button" class="btn-ghost" data-to="4">Siguiente →</button>
+            </div>
+          </div>
+
+          
+          <div id="page4" class="card page hidden">
+            <h3>Internamientos Realizados</h3>
+            <div style="border:1px dashed #e6f2fb;padding:10px;border-radius:8px">
+              <div class="row">
+                <div class="col"><label>Fecha</label><input type="date" id="int_fecha"/></div>
+                <div class="col"><label>Centro Médico</label><input id="int_centro"/></div>
+                <div class="col"><label>Diagnóstico</label><input id="int_diag"/></div>
+              </div>
+              <div style="margin-top:8px" class="flex-between">
+                
+                <div><button type="button" class="btn-primary" id="addInt">Añadir internamiento</button></div>
+              </div>
+            </div>
+
+            <div id="intList" class="list"></div>
+
+            <div class="actions">
+              <button type="button" class="btn-ghost" data-to="3">← Anterior</button>
+              <button type="button" class="btn-ghost" data-to="5">Siguiente →</button>
+            </div>
+          </div>
+
+         
+          <div id="page5" class="card page hidden">
+            <h3>Presentación de Datos / Guardados</h3>
+            
+
+            <div id="preview" style="border:1px solid #eef6fb;padding:12px;border-radius:8px"></div>
+
+            <div class="actions">
+              <button type="button" class="btn-ghost" data-to="4">← Anterior</button>
+              <button type="button" class="btn-primary" id="saveRecord">Grabar</button>
+              <button type="button" class="secondary" id="newRecordBtn">Nuevo registro</button>
+            </div>
+
+            <hr style="margin:12px 0;border:none;border-top:1px solid #eef6fb">
+
+            <h4>Registros guardados</h4>
+            <div id="recordsContainer"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+   
+  </div>
+
+ <script src="script.js"></script>
+
+</body>
+</html>
